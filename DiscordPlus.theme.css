@@ -38,7 +38,7 @@
   --dplus-background-color-hue: 320;
   --dplus-background-color-saturation-amount: 1;
   --dplus-background-color-lightness-amount: 1;
-  --dplus-background-color-alpha: 0.8;
+  --dplus-background-color-alpha: 0.9;
   /* This determines the color and opacity of surfaces. */
   /* If the foreground is hard to read, try adjusting these values. */
 }
@@ -60,7 +60,7 @@
   --dplus-background-color-hue: 320;
   --dplus-background-color-saturation-amount: 1;
   --dplus-background-color-lightness-amount: 1;
-  --dplus-background-color-alpha: 0.8;
+  --dplus-background-color-alpha: 0.9;
 }
 
 :root {
@@ -90,4 +90,23 @@
   /* The size of user profile icons as seen in lists. */
   --dplus-icon-avatar-profile: 80px;
   /* The size of user profile icons as seen on the full profile. */
+}
+
+/* Keyboard focus and reduced motion */
+:root { --local-theme-focus: #f6b0db; }
+.theme-light { --local-theme-focus: #882460; }
+
+#app-mount :where(button, a[href], input, select, textarea, [tabindex], [role="button"]):focus-visible {
+    outline: 2px solid var(--local-theme-focus);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    :root, .theme-light { --local-theme-focus: Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(button, a[href], input, select, textarea, [tabindex], [role="button"]) {
+        transition-duration: 0s !important;
+    }
 }
